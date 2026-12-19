@@ -7,6 +7,19 @@
       !cfg.BOOKING_PRICE_DISCLOSURE || !cfg.BOOKING_REFUND_DISCLOSURE || !cfg.BOOKING_PLAN_LIMITS ||
       !['basic','plus','vip'].every(function(p){return typeof cfg.BOOKING_PLAN_LIMITS[p]==='string' && cfg.BOOKING_PLAN_LIMITS[p].trim();}) ||
       !Number.isInteger(cfg.BOOKING_MIN_NOTICE_DAYS) || cfg.BOOKING_MIN_NOTICE_DAYS<0) return;
+  // Keep the direct route prominent on mobile, where the secondary hero CTA is hidden.
+  // Inquiry remains an optional secondary route; the release gate above protects this switch.
+  function changeLink(selector, href, label) {
+    var a = document.querySelector(selector);
+    if (a) { a.href = href; a.textContent = label; }
+  }
+  changeLink('.top .btn-red', '#pricing', 'Choose your plan');
+  changeLink('.top .top-ask', '#pricing', 'Plans');
+  changeLink('.hero-cta .btn-red', '#pricing', 'Choose your plan');
+  changeLink('.hero-cta .btn-line', '#contact', 'Ask a question');
+  changeLink('#mobile-cta a', '#pricing', 'Choose your plan');
+  var note = document.querySelector('.hero-note');
+  if (note) note.textContent = 'Review your plan and travel dates before paying securely. Questions? Ask for free.';
   var cards = document.querySelectorAll('[data-book-plan]');
   cards.forEach(function (a) {
     var plan = a.dataset.bookPlan;
