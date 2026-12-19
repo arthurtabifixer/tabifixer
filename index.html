@@ -404,6 +404,8 @@ figure{overflow:hidden;border-radius:var(--r)}
 .reviews{background:var(--ivory)}
 
 .plans-sec .sec-head{margin-bottom:var(--s3)}
+.tabi-intro{padding:clamp(2rem,6vw,5rem) 0;background:var(--ivory)}.tabi-grid{display:grid;grid-template-columns:minmax(140px, .74fr) 1.26fr;align-items:center;gap:clamp(1.5rem,5vw,4rem);max-width:920px}.tabi-grid img{width:100%;height:auto;max-width:300px;margin-inline:auto;border-radius:24px}.tabi-grid p:not(.eyebrow){margin:1rem 0 1.4rem;max-width:55ch}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.trip-details{border-top:1px dashed var(--line);padding:1rem 0;margin-bottom:1rem}.trip-details>summary{cursor:pointer;font-weight:700}.trip-details .fs-opt{border-top:0}.trip-details .fs-note{margin-left:.35rem}.trip-details[open]>summary{margin-bottom:.8rem}
+@media(max-width:600px){.tabi-grid{grid-template-columns:1fr;text-align:center}.tabi-grid img{max-width:190px}.tabi-grid p:not(.eyebrow){margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -436,6 +438,20 @@ figure{overflow:hidden;border-radius:var(--r)}
         <a class="btn btn-line" href="#pricing">See plans</a>
       </div>
       <p class="hero-note">Free to ask. You only pay after we agree on what I’ll do.</p>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="eyebrow">From past clients</p><div id="rev-h"><h2 class="h2">What clients say</h2></div>
+        <p class="lead">Shared with permission. Each review describes that client’s own trip — outcomes depend on the situation and the businesses involved.</p></div>
+      <div class="review-grid"><figure class="review">
+          <blockquote><p>I booked my rental car for the wrong day because of the time difference and had no way to fix it — no English support, no online option. He called the company and sorted everything out. I would've been a no-show and lost the booking entirely.</p></blockquote>
+          <figcaption><span class="r-name">Johnathan 🇺🇸</span><span class="r-plan">Plus Plan</span></figcaption>
+        </figure><figure class="review">
+          <blockquote><p>Some of the best meals we had were at places that don't even take online reservations. He called and booked everything for us — no way we could've done that ourselves.</p></blockquote>
+          <figcaption><span class="r-name">Marc 🇺🇸</span><span class="r-plan">VIP Plan</span></figcaption>
+        </figure></div>
     </div>
   </section>
 
@@ -517,6 +533,15 @@ figure{overflow:hidden;border-radius:var(--r)}
     </div>
   </section>
 
+  <section class="tabi-intro" aria-labelledby="tabi-h">
+    <div class="wrap tabi-grid">
+      <img src="assets/img/tabi.webp" width="1254" height="1254" alt="TABI, the Tabi Fixer mascot" loading="lazy" decoding="async">
+      <div><p class="eyebrow">Meet TABI</p><h2 class="h2" id="tabi-h">Japan, made a little easier.</h2>
+      <p>Follow TABI for bite-sized tips about traveling in Japan. Need help with your own trip? I’m Arthur, the person behind Tabi Fixer, and I’ll work with you directly.</p>
+      <a class="btn btn-line" href="#pricing">Explore travel support</a></div>
+    </div>
+  </section>
+
   <section class="how" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <h2 class="h2" id="how-h">How it works</h2>
@@ -541,7 +566,7 @@ figure{overflow:hidden;border-radius:var(--r)}
     <p class="pc-price">$150 <small>USD · one-time</small></p>
     <p class="pc-for">A local’s plan and advice, then you travel on your own.</p>
     <ul><li><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>60-minute consultation call</span></li><li><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Custom itinerary PDF (within 24 hours of the call)</span></li><li><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Restaurant &amp; activity recommendations</span></li><li><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Help by message during your trip</span></li></ul>
-    <a href="#contact" class="btn btn-line" data-cta="plan_basic" data-plan="basic">Ask about Basic</a>
+    <a href="#contact" class="btn btn-line" data-cta="plan_basic" data-plan="basic" data-book-plan="basic">Ask about Basic</a>
   </article>
   <article class="pc feat" aria-labelledby="plan-plus">
     <p class="pc-tag">Inquiries only for now</p>
@@ -550,7 +575,7 @@ figure{overflow:hidden;border-radius:var(--r)}
     <p class="pc-for">Hand me the Japanese — inquiries, reservation requests, checks and changes.</p>
     <ul><li class="plus"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>5 Japanese-language requests — I contact restaurants and other places in Japanese for you</span></li><li class="plus"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Includes places that only take phone bookings (the place decides)</span></li><li><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Everything in Basic: call, itinerary PDF, recommendations, help by message</span></li></ul>
     <p class="pc-hold">Payment for Plus isn’t open yet. Ask now — I’ll tell you when it opens.</p>
-    <a href="#contact" class="btn btn-red" data-cta="plan_plus" data-plan="plus">Ask about Plus</a>
+    <a href="#contact" class="btn btn-red" data-cta="plan_plus" data-plan="plus" data-book-plan="plus">Ask about Plus</a>
   </article>
   <article class="pc" aria-labelledby="plan-vip">
     <div class="pc-top"><h3 class="pc-name" id="plan-vip">VIP</h3><span class="pc-days">Up to 14 days</span></div>
@@ -558,7 +583,7 @@ figure{overflow:hidden;border-radius:var(--r)}
     <p class="pc-for">More requests, with priority support and phone assistance during your trip.</p>
     <ul><li class="plus"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>10 Japanese-language requests (Plus includes 5)</span></li><li class="plus"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Priority handling and phone assistance during your agreed travel dates</span></li><li><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Everything in Plus</span></li></ul>
     <p class="pc-hold">Payment for VIP isn’t open yet. Ask now — I’ll tell you when it opens.</p>
-    <a href="#contact" class="btn btn-line" data-cta="plan_vip" data-plan="vip">Ask about VIP</a>
+    <a href="#contact" class="btn btn-line" data-cta="plan_vip" data-plan="vip" data-book-plan="vip">Ask about VIP</a>
   </article>
 </div>
 <div class="glance">
@@ -621,20 +646,6 @@ figure{overflow:hidden;border-radius:var(--r)}
   </section>
 
   <!-- REVIEWS: published with permission. Do not edit the text, names or plans. -->
-  <section class="reviews" id="reviews" aria-labelledby="rev-h">
-    <div class="wrap">
-      <div class="sec-head rv"><p class="eyebrow">From past clients</p><div id="rev-h"><h2 class="h2">What clients say</h2></div>
-        <p class="lead">Shared with permission. Each review describes that client’s own trip — outcomes depend on the situation and the businesses involved.</p></div>
-      <div class="review-grid"><figure class="review">
-          <blockquote><p>I booked my rental car for the wrong day because of the time difference and had no way to fix it — no English support, no online option. He called the company and sorted everything out. I would've been a no-show and lost the booking entirely.</p></blockquote>
-          <figcaption><span class="r-name">Johnathan 🇺🇸</span><span class="r-plan">Plus Plan</span></figcaption>
-        </figure><figure class="review">
-          <blockquote><p>Some of the best meals we had were at places that don't even take online reservations. He called and booked everything for us — no way we could've done that ourselves.</p></blockquote>
-          <figcaption><span class="r-name">Marc 🇺🇸</span><span class="r-plan">VIP Plan</span></figcaption>
-        </figure></div>
-    </div>
-  </section>
-
   <section class="faq" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-in">
       <div class="sec-head"><p class="eyebrow">FAQ</p><div id="faq-h"><h2 class="h2">Questions before you book</h2></div>
@@ -691,8 +702,8 @@ figure{overflow:hidden;border-radius:var(--r)}
             <p class="error" id="f-message-error" hidden></p>
           </div>
   </fieldset>
-  <fieldset class="fs fs-opt">
-    <legend>Your trip <span class="fs-note">Optional — helps me reply faster</span></legend>
+  <details class="trip-details"><summary>Your trip <span class="fs-note">Optional — helps me reply faster</span></summary><fieldset class="fs fs-opt">
+    <legend class="sr-only">Your trip details</legend>
     <div class="field">
             <label for="f-dates">Travel dates <span class="opt">(optional)</span></label>
             <input id="f-dates" name="travel_dates" type="text" maxlength="60" placeholder="e.g. 3–12 April 2027" aria-describedby="f-dates-error" />
@@ -730,7 +741,7 @@ figure{overflow:hidden;border-radius:var(--r)}
             <input id="f-ref" name="ref" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" aria-describedby="f-ref-error" />
             <p class="error" id="f-ref-error" hidden></p>
           </div>
-  </fieldset>
+  </fieldset></details>
   <div class="hp" aria-hidden="true">
             <label for="f-website">Leave this empty</label>
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -771,6 +782,7 @@ figure{overflow:hidden;border-radius:var(--r)}
 <script src="assets/config.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/ui.js" defer></script>
+<script src="assets/booking.js" defer></script>
 <!--@/lower-->
 </body>
 </html>

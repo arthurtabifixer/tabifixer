@@ -62,10 +62,10 @@
     if (!a) return;
     track('cta_click', { cta_id: a.getAttribute('data-cta') });
     var plan = a.getAttribute('data-plan');
-    if (plan) { var sel = document.getElementById('f-plan'); if (sel) sel.value = plan; }
+    if (plan) { var sel = document.getElementById('f-plan'); if (sel) { sel.value = plan; var details = sel.closest('details'); if (details) details.open = true; } }
     if (a.hasAttribute('data-want-call')) {
       var cb = document.querySelector('input[name="wants_free_call"]');
-      if (cb) cb.checked = true;
+      if (cb) { cb.checked = true; var details = cb.closest('details'); if (details) details.open = true; }
     }
   });
 
@@ -190,6 +190,7 @@
       });
       if (firstBad) {
         showStatus(['Please check the highlighted fields.']);
+        var panel = firstBad.closest('details'); if (panel) panel.open = true;
         firstBad.focus();
         track('form_error', { form_id: 'inquiry', reason: 'validation' });
         return;
@@ -251,7 +252,7 @@
             showStatus(['An earlier version of this message was already received. Your edited version has NOT been sent yet — press Send again to send it as a new message.']);
           } else if (err === 'invalid') {
             (res.fields || []).forEach(function (n) {
-              var el = form.elements[n]; if (el && el.setAttribute) el.setAttribute('aria-invalid', 'true');
+              var el = form.elements[n]; if (el && el.setAttribute) { el.setAttribute('aria-invalid', 'true'); var panel = el.closest('details'); if (panel) panel.open = true; }
             });
             showStatus(['Please check the highlighted fields and press Send again.']);
           } else if (err === 'busy') {

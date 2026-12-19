@@ -23,6 +23,10 @@
  */
 window.TABI_CONFIG = {
   FORM_ENDPOINT: 'https://script.google.com/macros/s/AKfycbxjf0wb1M-BiS7sgXOE_2gAxujscbI1aHXoiifqr4EevsR-9l6etWuNFh5EoQj1QxMW3Q/exec',
+  // Direct booking stays disabled until an independently tested HTTPS booking service is ready.
+  BOOKING_API_URL: '',
+  DIRECT_BOOKING_ENABLED: false,
+  BOOKING_TERMS_VERSION: '',
   FREE_CALL_URL: '',
   GA_MEASUREMENT_ID: '',
   CONTACT_EMAIL: 'arthur@tabifixer.com'
