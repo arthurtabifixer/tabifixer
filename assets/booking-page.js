@@ -19,11 +19,11 @@
     if(!Number.isInteger(days)||days<1||days>plans[plan].max||start<today){status.textContent='Please select a valid date range within the plan length.';return;}
     const payload={plan,start,end,email:fd.get('email'),accepted:document.getElementById('accept').checked,terms_version:cfg.BOOKING_TERMS_VERSION};
     const serialized=JSON.stringify(payload);if(serialized!==previousPayload){requestId=crypto.randomUUID();previousPayload=serialized;}
-    button.disabled=true;status.textContent='Checking availability…';
+    button.disabled=true;status.textContent='Preparing secure checkout…';
     try {
       const res=await fetch(cfg.BOOKING_API_URL.replace(/\/$/,'')+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign(payload,{request_id:requestId}))});
       const data=await res.json();
-      if(!res.ok)throw new Error('Those dates could not be confirmed. Please try other dates or contact Arthur.');
+      if(!res.ok)throw new Error('Checkout could not be confirmed. Please contact Arthur if the problem persists.');
       const url=new URL(data.checkout_url);
       if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com')throw new Error('Checkout could not be verified.');
       location.assign(url.href);
