@@ -20,6 +20,21 @@
   changeLink('#mobile-cta a', '#pricing', 'Choose your plan');
   var note = document.querySelector('.hero-note');
   if (note) note.textContent = 'Review your plan and travel dates before paying securely. Questions? Ask for free.';
+  changeLink('.me .btn-ink', '#pricing', 'Explore plans');
+  // The inquiry path remains accurate when the booking gate is closed. Apply every
+  // direct-booking variant together only after the full configuration is present.
+  document.querySelectorAll('[data-direct-copy]').forEach(function (el) {
+    el.textContent = el.dataset.directCopy;
+  });
+  document.querySelectorAll('[data-hide-on-direct]').forEach(function (el) { el.hidden = true; });
+  document.querySelectorAll('[data-show-on-direct]').forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll('[data-plan-limit]').forEach(function (el) {
+    var limit = cfg.BOOKING_PLAN_LIMITS[el.dataset.planLimit];
+    if (typeof limit === 'string' && limit.trim()) { el.textContent = limit; el.hidden = false; }
+  });
+  document.querySelectorAll('[data-direct-refund]').forEach(function (el) {
+    el.textContent = cfg.BOOKING_REFUND_DISCLOSURE; el.hidden = false;
+  });
   var cards = document.querySelectorAll('[data-book-plan]');
   cards.forEach(function (a) {
     var plan = a.dataset.bookPlan;
