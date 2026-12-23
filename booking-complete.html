@@ -1,16 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Booking status | Tabi Fixer</title><style>body{margin:0;background:#f7f3ed;color:#252320;font:16px/1.6 system-ui,sans-serif}main{max-width:580px;margin:8vh auto;padding:24px}a{color:#9b2419}h1{font-size:clamp(28px,6vw,38px);line-height:1.2}.panel{padding:24px;background:white;border:1px solid #e1d8ca;border-radius:18px}button,.btn{font:inherit;font-weight:700;background:#a9251a;color:white;border:0;border-radius:9px;display:inline-block;padding:12px 18px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}[hidden]{display:none!important}</style></head><body><main><a href="index.html">← Return to Tabi Fixer</a><h1 id="headline">Payment and booking confirmation</h1><section class="panel"><p id="message" role="status" aria-live="polite">Your booking is confirmed only after we verify your payment. If you have paid, please retain your Stripe receipt and do not pay again.</p><p id="reference" hidden></p><p><a id="schedule" class="btn" hidden>Schedule your 60-minute consultation</a></p><button id="retry" hidden>Check payment status</button><p>If you need help, contact <a href="mailto:arthur@tabifixer.com">arthur@tabifixer.com</a>.</p></section></main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Booking status | Tabi Fixer</title><style>body{margin:0;background:#f7f3ed;color:#252320;font:16px/1.6 system-ui,sans-serif}main{max-width:580px;margin:8vh auto;padding:24px}a{color:#9b2419}h1{font-size:clamp(28px,6vw,38px);line-height:1.2}.panel{padding:24px;background:white;border:1px solid #e1d8ca;border-radius:18px}button,.btn{font:inherit;font-weight:700;background:#a9251a;color:white;border:0;border-radius:9px;display:inline-block;padding:12px 18px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}[hidden]{display:none!important}</style></head><body><main><a href="index.html">← Return to Tabi Fixer</a><h1 id="headline">Payment and booking confirmation</h1><section class="panel"><p id="message" role="status" aria-live="polite">Your booking is confirmed only after we verify your payment. If you have paid, please retain your Stripe receipt and do not pay again.</p><p id="reference" hidden></p><p><a id="schedule" class="btn" rel="noopener noreferrer" hidden>Schedule your 60-minute consultation</a></p><button type="button" id="retry" hidden>Check payment status</button><p>If you need help, contact <a href="mailto:arthur@tabifixer.com">arthur@tabifixer.com</a>.</p></section></main>
 <script src="assets/config.js"></script><script>
 (function(){
-'use strict';const cfg=window.TABI_CONFIG||{},ref=new URLSearchParams(location.search).get('ref');if(cfg.DIRECT_BOOKING_ENABLED!==true||!/^https:\/\//.test(cfg.BOOKING_API_URL||'')||!ref||!(/^[a-f0-9-]{36}$/i).test(ref))return;
-const el=id=>document.getElementById(id),retry=el('retry'),schedule=el('schedule'),msg=el('message');el('reference').textContent='Booking reference: '+ref;el('reference').hidden=false;retry.hidden=false;let attempts=0,timer;
-async function check(){clearTimeout(timer);retry.disabled=true;msg.textContent='Checking payment status…';try{
-const res=await fetch(cfg.BOOKING_API_URL.replace(/\/$/,'')+'/booking-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref})});if(!res.ok)throw new Error();const d=await res.json();
-if(d.state==='paid'){el('headline').textContent='Your payment is confirmed';msg.textContent='Thank you for booking with Tabi Fixer. Choose a time for your consultation before your travel support begins.';const url=new URL(d.consultation_url);if(url.protocol==='https:'&&url.hostname==='calendly.com'){schedule.href=url.href;schedule.hidden=false;retry.hidden=true;return;}throw new Error();}
-if(d.state==='closed'){msg.textContent='This checkout has closed. If you believe you paid, contact Arthur before trying again.';return;}
-if(d.state==='unknown'){msg.textContent='We could not find this booking reference. Please contact Arthur if you have paid.';return;}
-msg.textContent='Payment is not confirmed yet. This may take a moment. Please do not pay again.';if(++attempts<6)timer=setTimeout(check,5000);
-}catch{msg.textContent='We could not verify your payment right now. Keep your receipt and try checking again or contact Arthur. Do not pay again.';}finally{retry.disabled=false;}}
-retry.addEventListener('click',()=>{attempts=0;check();});check();
+'use strict';
+const cfg=window.TABI_CONFIG||{},ref=new URLSearchParams(location.search).get('ref');
+let api;
+try{api=new URL(cfg.BOOKING_API_URL);if(api.protocol!=='https:'||api.username||api.password||api.search||api.hash||api.pathname!=='/')return;}catch{return;}
+if(!ref||!(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i).test(ref))return;
+// Status lookup is read-only and remains available when new checkout is disabled.
+const el=id=>document.getElementById(id),retry=el('retry'),schedule=el('schedule'),msg=el('message'),headline=el('headline'),reference=el('reference');
+if(!retry||!schedule||!msg||!headline||!reference)return;
+reference.textContent='Booking reference: '+ref;reference.hidden=false;
+const MAX=12,PAID_WAIT='Your payment is confirmed. We are preparing your consultation link. Please do not pay again. If the link does not appear, contact Arthur.';
+let attempts=0,timer,busy=false,paidSeen=false,finished=false;
+function safeLink(value){
+ if(typeof value!=='string')return null;
+ return /^https:\/\/calendly\.com\/d\/[A-Za-z0-9_-]+$/.test(value)&&!/[\r\n]/.test(value)?value:null;
+}
+function showManual(){retry.hidden=false;retry.disabled=false;}
+function next(){
+ if(attempts>=MAX){showManual();return;}
+ timer=setTimeout(check,attempts<6?5000:15000);
+}
+async function check(){
+ if(busy||finished)return;
+ clearTimeout(timer);busy=true;retry.hidden=true;retry.disabled=true;attempts++;
+ if(!paidSeen)msg.textContent='Checking payment status…';
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  const res=await fetch(new URL('/booking-status',api).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref}),credentials:'omit',cache:'no-store',signal:controller.signal});
+  if(!res.ok)throw new Error('http');const d=await res.json();
+  if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('schema');
+  if(d.state==='paid'){
+   paidSeen=true;headline.textContent='Your payment is confirmed';
+   const url=safeLink(d.consultation_url);
+   if(url){msg.textContent='Thank you for booking with Tabi Fixer. Choose a time for your consultation before your travel support begins. Please do not pay again.';schedule.href=url;schedule.hidden=false;finished=true;return;}
+   msg.textContent=PAID_WAIT;next();return;
+  }
+  if(paidSeen){msg.textContent=PAID_WAIT;next();return;}
+  if(d.state==='closed'){msg.textContent='This checkout has closed. If you believe you paid, contact Arthur before trying again. Do not pay again until we confirm.';showManual();return;}
+  if(d.state==='unknown'){msg.textContent='We could not find this booking reference. If you have paid, contact Arthur. Do not pay again until we confirm.';showManual();return;}
+  if(d.state!=='pending')throw new Error('state');
+  msg.textContent='Payment is not confirmed yet. This may take a moment. Please do not pay again.';next();
+ }catch{
+  msg.textContent=paidSeen?PAID_WAIT:'We could not verify your payment right now. Keep your receipt and try checking again or contact Arthur. Do not pay again.';
+  next();
+ }finally{clearTimeout(timeout);busy=false;}
+}
+retry.addEventListener('click',()=>{if(busy||finished||retry.hidden)return;attempts=0;check();});check();
 })();
 </script></body></html>
