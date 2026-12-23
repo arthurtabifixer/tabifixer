@@ -12,6 +12,10 @@ const el=id=>document.getElementById(id),retry=el('retry'),schedule=el('schedule
 if(!retry||!schedule||!msg||!headline||!reference)return;
 reference.textContent='Booking reference: '+ref;reference.hidden=false;
 const MAX=12,PAID_WAIT='Your payment is confirmed. We are preparing your consultation link. Please do not pay again. If the link does not appear, contact Arthur.';
+const HINT_KEY='tabi_bk_hint_v1:'+ref.toLowerCase();
+const RECHECK='You previously checked this booking. We are reconfirming with our server. Keep your receipt and do not pay again. If confirmation is unavailable, contact Arthur.';
+let hint=false;
+try{hint=sessionStorage.getItem(HINT_KEY)==='1';}catch{}
 let attempts=0,timer,busy=false,paidSeen=false,finished=false;
 function safeLink(value){
  if(typeof value!=='string')return null;
@@ -25,7 +29,7 @@ function next(){
 async function check(){
  if(busy||finished)return;
  clearTimeout(timer);busy=true;retry.hidden=true;retry.disabled=true;attempts++;
- if(!paidSeen)msg.textContent='Checking payment status…';
+ if(!paidSeen)msg.textContent=hint?RECHECK:'Checking payment status…';
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
  try{
   const res=await fetch(new URL('/booking-status',api).href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref}),credentials:'omit',cache:'no-store',signal:controller.signal});
@@ -33,17 +37,19 @@ async function check(){
   if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('schema');
   if(d.state==='paid'){
    paidSeen=true;headline.textContent='Your payment is confirmed';
+   try{sessionStorage.setItem(HINT_KEY,'1');}catch{}
    const url=safeLink(d.consultation_url);
    if(url){msg.textContent='Thank you for booking with Tabi Fixer. Choose a time for your consultation before your travel support begins. Please do not pay again.';schedule.href=url;schedule.hidden=false;finished=true;return;}
    msg.textContent=PAID_WAIT;next();return;
   }
   if(paidSeen){msg.textContent=PAID_WAIT;next();return;}
+  if(hint){msg.textContent=RECHECK;if(d.state==='closed'||d.state==='unknown'){showManual();return;}next();return;}
   if(d.state==='closed'){msg.textContent='This checkout has closed. If you believe you paid, contact Arthur before trying again. Do not pay again until we confirm.';showManual();return;}
   if(d.state==='unknown'){msg.textContent='We could not find this booking reference. If you have paid, contact Arthur. Do not pay again until we confirm.';showManual();return;}
   if(d.state!=='pending')throw new Error('state');
   msg.textContent='Payment is not confirmed yet. This may take a moment. Please do not pay again.';next();
  }catch{
-  msg.textContent=paidSeen?PAID_WAIT:'We could not verify your payment right now. Keep your receipt and try checking again or contact Arthur. Do not pay again.';
+  msg.textContent=paidSeen?PAID_WAIT:hint?RECHECK:'We could not verify your payment right now. Keep your receipt and try checking again or contact Arthur. Do not pay again.';
   next();
  }finally{clearTimeout(timeout);busy=false;}
 }
