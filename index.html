@@ -241,15 +241,15 @@ figure{overflow:hidden;border-radius:var(--r)}
   .top .bar{height:58px;gap:.8rem}
   .top nav,.top .bar>.btn{display:none}
   .top-ask{display:inline-flex;margin-left:auto;align-items:center;min-height:40px;padding:0 .95rem;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:.88rem;text-decoration:none}
-  .hero{min-height:0;align-items:start}
-  .hero-media::after{background:linear-gradient(180deg,rgba(14,11,9,.55) 0,rgba(14,11,9,.66) 24%,rgba(14,11,9,.77) 65%,rgba(14,11,9,.92) 100%)}
-  .hero-in{display:flex;flex-direction:column;align-items:flex-start;padding-block:110px 32px;padding-block:clamp(88px,14svh,132px) 32px}
+  .hero{min-height:100vh;min-height:100svh;align-items:end}
+  .hero-media::after{background:linear-gradient(180deg,rgba(14,11,9,.10) 0%,rgba(14,11,9,.18) 24%,rgba(14,11,9,.60) 54%,rgba(14,11,9,.91) 100%)}
+  .hero-in{display:flex;flex-direction:column;align-items:flex-start;padding-block:104px clamp(32px,6svh,56px)}
   .who{font-size:.85rem}
   .hero .who{order:2;margin-top:1rem}
   .who .av{width:28px;height:28px}
   .hero h1{order:0;font-size:clamp(38px,12vw,68px);margin-top:0;max-width:18ch}
-  .hero-service{order:1;font-size:clamp(20px,5.6vw,28px);margin-top:.8rem}
-  .hero-sub{order:1;font-size:clamp(16px,4.1vw,20px);line-height:1.42;margin-top:.55rem}
+  .hero-service{order:1;font-size:clamp(19px,5vw,26px);margin-top:1rem}
+  .hero-sub{order:1;font-size:clamp(15px,4vw,18px);line-height:1.45;margin-top:.5rem;max-width:34ch}
   .hero-price{order:3;font-size:.94rem;margin-top:.9rem}
   .hero-key{display:flex;gap:.6rem;align-items:flex-start;margin-top:.8rem;font-size:1.06rem;line-height:1.35;font-weight:500;color:#fff}
   .hero-key b{font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
@@ -257,7 +257,7 @@ figure{overflow:hidden;border-radius:var(--r)}
   .can{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1.1rem}
   .can li{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.65rem .65rem;border-radius:12px;font-size:.84rem;line-height:1.2}
   .can .ic{width:20px;height:20px}
-  .hero-cta{order:4;width:100%;margin-top:.95rem}
+  .hero-cta{order:4;width:100%;margin-top:1.35rem}
   .hero-cta .btn-red{flex:1 1 100%}
   .hero-cta .btn-line{display:none}
   .hero-note{order:5;width:100%;font-size:.84rem;margin-top:.65rem;text-align:center}
@@ -431,16 +431,13 @@ figure{overflow:hidden;border-radius:var(--r)}
   <section class="hero" aria-labelledby="h1">
     <div class="hero-media"><picture><source media="(max-width: 860px)" srcset="https://images.unsplash.com/photo-1702564492981-838bf0d0c328?auto=format&amp;fit=crop&amp;crop=entropy&amp;q=68&amp;w=480&amp;h=640 480w, https://images.unsplash.com/photo-1702564492981-838bf0d0c328?auto=format&amp;fit=crop&amp;crop=entropy&amp;q=68&amp;w=750&amp;h=1000 750w, https://images.unsplash.com/photo-1702564492981-838bf0d0c328?auto=format&amp;fit=crop&amp;crop=entropy&amp;q=68&amp;w=1080&amp;h=1440 1080w" sizes="100vw" width="750" height="1000" /><img class="photo" src="https://images.unsplash.com/photo-1702564492981-838bf0d0c328?auto=format&amp;fit=crop&amp;crop=entropy&amp;q=68&amp;w=1920&amp;h=1080" srcset="https://images.unsplash.com/photo-1702564492981-838bf0d0c328?auto=format&amp;fit=crop&amp;crop=entropy&amp;q=68&amp;w=1280&amp;h=720 1280w, https://images.unsplash.com/photo-1702564492981-838bf0d0c328?auto=format&amp;fit=crop&amp;crop=entropy&amp;q=68&amp;w=1920&amp;h=1080 1920w, https://images.unsplash.com/photo-1702564492981-838bf0d0c328?auto=format&amp;fit=crop&amp;crop=entropy&amp;q=68&amp;w=2560&amp;h=1440 2560w" sizes="100vw" width="1920" height="1080" alt="A canal lined with neon signs at night" fetchpriority="high" loading="eager" decoding="async" /></picture></div>
     <div class="wrap hero-in">
-      <p class="who"><img class="av" src="assets/img/arthur-face.jpg" width="32" height="32" alt="">Arthur · Osaka · English &amp; Japanese</p>
       <h1 id="h1">Less hassle. <em>More Japan.</em></h1>
-      <p class="hero-service">Your personal travel concierge.</p>
-      <p class="hero-sub">Think of me as your local friend in Japan — for trip planning, on-trip support, and restaurant booking requests in Japanese (Plus &amp; VIP).</p>
-      <p class="hero-price">Trip planning from <strong>$150 USD</strong> per trip. <span data-hide-on-direct>Plus &amp; VIP: inquiries only for now.</span></p>
+      <p class="hero-service">Your personal travel concierge in Japan.</p>
+      <p class="hero-sub">Trip planning, local support &amp; restaurant booking requests (Plus &amp; VIP).</p>
       <div class="hero-cta">
         <a class="btn btn-red" href="#contact">Let’s plan your trip <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="#pricing">See plans</a>
       </div>
-      <p class="hero-note">Free to ask. Pay only after we agree on your plan.</p>
     </div>
   </section>
 
