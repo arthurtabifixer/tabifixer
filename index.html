@@ -414,6 +414,19 @@ figure{overflow:hidden;border-radius:var(--r)}
 .tabi-intro{padding:clamp(2rem,6vw,5rem) 0;background:var(--ivory)}.tabi-grid{display:grid;grid-template-columns:minmax(140px, .74fr) 1.26fr;align-items:center;gap:clamp(1.5rem,5vw,4rem);max-width:920px}.tabi-grid img{width:100%;height:auto;max-width:300px;margin-inline:auto;border-radius:24px}.tabi-grid p:not(.eyebrow){margin:1rem 0 1.4rem;max-width:55ch}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.trip-details{border-top:1px dashed var(--line);padding:1rem 0;margin-bottom:1rem}.trip-details>summary{cursor:pointer;font-weight:700}.trip-details .fs-opt{border-top:0}.trip-details .fs-note{margin-left:.35rem}.trip-details[open]>summary{margin-bottom:.8rem}
 @media(max-width:600px){.tabi-grid{grid-template-columns:1fr;text-align:center}.tabi-grid img{max-width:190px}.tabi-grid p:not(.eyebrow){margin-inline:auto}}
 </style>
+<style>
+#tf-analytics-panel[hidden],#tf-analytics-settings[hidden]{display:none!important}
+#tf-analytics-panel{position:fixed;z-index:90;right:16px;top:88px;max-width:390px;width:calc(100% - 32px);box-sizing:border-box;max-height:calc(100vh - 104px);overflow:auto;padding:14px 16px;background:#faf7f2;color:#1b1917;border:1px solid #d2c9bd;border-radius:12px;box-shadow:0 4px 22px #211a1529;font:14px/1.45 system-ui,sans-serif}
+#tf-analytics-panel p{margin:0 0 9px;color:inherit;font-size:inherit}
+#tf-analytics-panel a{color:#951a11;text-decoration:underline}
+#tf-analytics-panel .tf-analytics-actions{display:flex;gap:8px;flex-wrap:wrap}
+#tf-analytics-panel button{flex:1;padding:8px 10px;min-height:40px;border:1px solid #998b7b;border-radius:6px;color:#1b1917;background:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+#tf-analytics-panel button:disabled{opacity:.5;cursor:not-allowed}
+#tf-analytics-panel button:focus-visible,#tf-analytics-settings:focus-visible{outline:3px solid #245891;outline-offset:3px}
+#tf-analytics-settings{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+#tf-analytics-status:empty{display:none}
+@media(max-width:860px){#tf-analytics-panel{top:calc(68px + env(safe-area-inset-top,0px));right:12px;width:calc(100% - 24px);max-height:calc(100vh - 84px)}}
+</style>
 </head>
 <body>
 
@@ -777,7 +790,7 @@ figure{overflow:hidden;border-radius:var(--r)}
     <div><a class="logo" href="#">TABI <b>FIXER</b></a><p>Travel support in Japan — trip planning and help with calls and messages in Japanese. Based in Osaka.</p></div>
     <ul><li><a href="#pricing">Basic — $150</a></li><li><a href="#pricing">Plus — $299</a></li><li><a href="#pricing">VIP — $699</a></li></ul>
     <ul><li><a href="#contact">Inquiry form</a></li><li><a href="mailto:arthur@tabifixer.com">arthur@tabifixer.com</a></li><li><a href="tel:+817037724488">+81 70-3772-4488</a></li></ul>
-    <ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="tokushoho.html" lang="ja">特定商取引法に基づく表記</a></li></ul>
+    <ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><button type="button" id="tf-analytics-settings" hidden>Analytics settings</button></li><li><a href="tokushoho.html" lang="ja">特定商取引法に基づく表記</a></li></ul>
   </div>
   <p class="foot-b">© 2026 Tabi Fixer · Arthur K. Brown · Osaka, Japan</p>
 </footer>
@@ -787,5 +800,11 @@ figure{overflow:hidden;border-radius:var(--r)}
 <script src="assets/ui.js" defer></script>
 <script src="assets/booking.js" defer></script>
 <!--@/lower-->
+<aside id="tf-analytics-panel" role="region" aria-label="Optional website analytics" hidden>
+  <p><strong>Help us improve Tabi Fixer.</strong> Allow optional page-visit analytics using Metricool? No analytics cookies. You can change your choice anytime. <a href="privacy.html#website-analytics">Privacy details</a>.</p>
+  <p id="tf-analytics-status" aria-live="polite"></p>
+  <div class="tf-analytics-actions"><button type="button" data-tf-choice="decline">Decline</button><button type="button" data-tf-choice="allow">Allow analytics</button></div>
+</aside>
+<script src="assets/metricool-analytics.js" defer></script>
 </body>
 </html>

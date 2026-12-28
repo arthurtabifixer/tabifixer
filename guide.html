@@ -9,6 +9,19 @@
 <style>
 :root{color-scheme:light;--ink:#242429;--paper:#fbf8f1;--red:#a92932;--line:#ded7cc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible,button:focus-visible{outline:3px solid #245891;outline-offset:4px}header,main,footer{width:min(100% - 36px,920px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.09em;text-decoration:none;color:var(--ink)}.intro{display:grid;grid-template-columns:1fr 180px;gap:24px;align-items:center;padding:42px 0 26px}h1,h2{line-height:1.2;letter-spacing:-.02em}h1{font-size:clamp(2rem,5.8vw,4rem);margin:0 0 18px}h2{font-size:1.2rem;margin:0 0 8px}.intro img{width:100%;height:auto;border-radius:24px}.intro p{max-width:60ch}.grid{list-style:none;counter-reset:tips;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:0 0 25px}.grid li{counter-increment:tips;padding:22px;background:white;border:1px solid var(--line);border-radius:16px}.grid h2::before{content:counter(tips,decimal-leading-zero) " · ";color:var(--red)}.grid p{margin:0}.sources{border-top:1px solid var(--line);padding:22px 0}.sources ul{padding-left:20px}.callout{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin:18px 0 30px}.cta{display:inline-block;padding:12px 20px;background:var(--red);color:white;border-radius:7px;text-decoration:none;font-weight:700}footer{border-top:1px solid var(--line);padding:22px 0 35px;display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}button{border:1px solid var(--ink);border-radius:7px;background:transparent;padding:9px 15px;color:var(--ink);font:inherit;cursor:pointer}@media(max-width:590px){.intro{grid-template-columns:1fr;padding-top:25px}.intro img{width:120px;grid-row:1}.grid{grid-template-columns:1fr}.grid li{padding:18px}}@media print{header,footer,button,.cta,.intro img{display:none}.intro{display:block;padding:0}body{background:white}main{width:100%}.grid{display:block}.grid li{break-inside:avoid;border:0;padding:8px 0}.callout{break-inside:avoid}.sources{font-size:12px}}
 </style>
+<style>
+#tf-analytics-panel[hidden],#tf-analytics-settings[hidden]{display:none!important}
+#tf-analytics-panel{position:fixed;z-index:90;right:16px;top:88px;max-width:390px;width:calc(100% - 32px);box-sizing:border-box;max-height:calc(100vh - 104px);overflow:auto;padding:14px 16px;background:#faf7f2;color:#1b1917;border:1px solid #d2c9bd;border-radius:12px;box-shadow:0 4px 22px #211a1529;font:14px/1.45 system-ui,sans-serif}
+#tf-analytics-panel p{margin:0 0 9px;color:inherit;font-size:inherit}
+#tf-analytics-panel a{color:#951a11;text-decoration:underline}
+#tf-analytics-panel .tf-analytics-actions{display:flex;gap:8px;flex-wrap:wrap}
+#tf-analytics-panel button{flex:1;padding:8px 10px;min-height:40px;border:1px solid #998b7b;border-radius:6px;color:#1b1917;background:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+#tf-analytics-panel button:disabled{opacity:.5;cursor:not-allowed}
+#tf-analytics-panel button:focus-visible,#tf-analytics-settings:focus-visible{outline:3px solid #245891;outline-offset:3px}
+#tf-analytics-settings{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+#tf-analytics-status:empty{display:none}
+@media(max-width:860px){#tf-analytics-panel{top:calc(68px + env(safe-area-inset-top,0px));right:12px;width:calc(100% - 24px);max-height:calc(100vh - 84px)}}
+</style>
 </head>
 <body>
 <header><a class="brand" href="/">TABI FIXER</a><a href="/#pricing">Explore travel support</a></header>
@@ -30,6 +43,12 @@
 <section class="callout"><h2>Need more personal help with your Japan trip?</h2><p>Explore itinerary planning and travel support with Arthur, based in Osaka. Choose the level of support that suits you.</p><a class="cta" href="/#pricing">Compare plans</a></section>
 <section class="sources"><h2>Official travel information</h2><p>Last reviewed December 19, 2026. Rules and services can change; check the official information before you travel.</p><ul><li><a href="https://www.japan.travel/en/plan/cashless-payments-in-japan/">JNTO: Cashless payments</a></li><li><a href="https://www.japan.travel/en/plan/tipping-in-japan/">JNTO: Tipping</a></li><li><a href="https://www.japan.travel/en/plan/ic-card/">JNTO: IC cards</a></li><li><a href="https://www.japan.travel/en/responsible-travel-guide/japanese-customs-and-etiquette/">JNTO: Customs and etiquette</a></li><li><a href="https://www.japan.travel/en/plan/plug-and-electricity/">JNTO: Plugs and electricity</a></li><li><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html">Japan Tourism Agency: Tax-free refund system</a></li><li><a href="https://www.japan.travel/en/plan/hotline/">JNTO: Visitor hotline</a></li></ul></section>
 </main>
-<footer><a href="/">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><span>© Tabi Fixer</span></footer>
+<footer><a href="/">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><button type="button" id="tf-analytics-settings" hidden>Analytics settings</button><span>© Tabi Fixer</span></footer>
+<aside id="tf-analytics-panel" role="region" aria-label="Optional website analytics" hidden>
+  <p><strong>Help us improve Tabi Fixer.</strong> Allow optional page-visit analytics using Metricool? No analytics cookies. You can change your choice anytime. <a href="privacy.html#website-analytics">Privacy details</a>.</p>
+  <p id="tf-analytics-status" aria-live="polite"></p>
+  <div class="tf-analytics-actions"><button type="button" data-tf-choice="decline">Decline</button><button type="button" data-tf-choice="allow">Allow analytics</button></div>
+</aside>
+<script src="assets/metricool-analytics.js" defer></script>
 </body>
 </html>
