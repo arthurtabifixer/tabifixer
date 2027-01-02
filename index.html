@@ -211,10 +211,12 @@ figure{overflow:hidden;border-radius:var(--r)}
 .free{display:inline-block;margin-left:.35rem;font-size:.72rem;font-weight:700;color:var(--ok);background:#e5f1e9;border-radius:999px;padding:.19em .58em;vertical-align:.15em}
 @media(hover:hover) and (pointer:fine){.how .step-card:hover{background:#fff;transform:translateX(3px);box-shadow:0 15px 34px -24px rgba(65,40,20,.38)}}
 @media(prefers-reduced-motion:no-preference){
-  .how .steps li.is-in-view .step-card{animation:how-arrive .48s cubic-bezier(.2,.7,.3,1) both}
-  .how .steps li.is-in-view::before{animation:how-marker .38s cubic-bezier(.2,.7,.3,1) both}
-  @keyframes how-arrive{from{opacity:.55;translate:0 9px}to{opacity:1;translate:0 0}}
-  @keyframes how-marker{from{scale:.90;opacity:.65}to{scale:1;opacity:1}}
+  .how .steps li.is-in-view .step-card{animation:how-arrive .65s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--how-delay,0ms)}
+  .how .steps li.is-in-view::before{animation:how-marker .6s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--how-delay,0ms)}
+  .how .steps li.is-in-view:not(:last-child)::after{transform-origin:top;animation:how-line .55s ease-out both;animation-delay:calc(var(--how-delay,0ms) + .15s)}
+  @keyframes how-arrive{from{opacity:.12;translate:0 18px}to{opacity:1;translate:0 0}}
+  @keyframes how-marker{0%{opacity:.25;scale:.65}65%{opacity:1;scale:1.12}100%{opacity:1;scale:1}}
+  @keyframes how-line{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
 }
 @media(max-width:860px){.how-grid{grid-template-columns:1fr;gap:32px}.how-intro{position:static;padding:0}.how-intro .h2{max-width:18ch}.how-intro .lead{max-width:48ch}.how-actions{margin-top:1.15rem}.how-note{max-width:48ch}.how .steps li{column-gap:12px;padding-bottom:10px}.step-card{padding:18px 17px;border-radius:16px}}
 @media(max-width:440px){.how .steps li{grid-template-columns:34px minmax(0,1fr);column-gap:10px}.how .steps li::before{width:34px;height:34px;font-size:.75rem;margin-top:15px}.how .steps li:not(:last-child)::after{left:16px;top:39px}.how-actions .btn{min-height:46px}.step-card h3{font-size:19px}.step-card p{font-size:15px}}
@@ -842,8 +844,10 @@ figure{overflow:hidden;border-radius:var(--r)}
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var steps = document.querySelectorAll("#how .steps > li");
   var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
+    var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+    visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+    visible.forEach(function (entry, index) {
+      entry.target.style.setProperty("--how-delay", Math.min(index, 3) * 140 + "ms");
       entry.target.classList.add("is-in-view");
       observer.unobserve(entry.target);
     });
