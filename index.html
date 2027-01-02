@@ -184,14 +184,28 @@ figure{overflow:hidden;border-radius:var(--r)}
 .why span{color:var(--muted);font-size:.95rem}
 .me .btn{margin-top:var(--s3)}
 
-/* HOW */
-.how{background:var(--ivory)}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);margin-top:var(--s3);counter-reset:s}
-.steps li{counter-increment:s;padding-top:1.1rem;border-top:2px solid var(--ink)}
-.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-weight:700;color:var(--red);font-size:.95rem;margin-bottom:.45rem;letter-spacing:.04em}
-.steps b{display:block;font-size:1.1rem;margin-bottom:.2rem}
-.steps p{color:var(--muted);font-size:.95rem}
+/* HOW — the customer journey, in chronological order */
+.how{background:var(--sand);scroll-margin-top:78px}
+.how-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,88px);align-items:start}
+.how-intro{position:sticky;top:104px}
+.how-intro .h2{margin-top:.65rem;max-width:15ch}
+.how-intro .lead{max-width:36ch}
+.how-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem;align-items:center}
+.how-actions .btn{font-size:.95rem}
+.how-actions .btn-line{color:var(--ink)}
+.how-note{margin-top:1rem;font-size:.88rem;color:var(--muted);max-width:40ch}
+.steps{list-style:none;display:grid;grid-template-columns:1fr;gap:0;margin:0;counter-reset:s;position:relative}
+.steps::before{content:'';position:absolute;top:28px;bottom:28px;left:24px;width:1px;background:rgba(184,35,24,.32)}
+.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:49px minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start;padding:0 0 16px;border:0}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:49px;height:49px;background:var(--red);color:#fff;border:4px solid var(--sand);border-radius:50%;font-weight:700;font-size:.82rem;letter-spacing:.04em;position:relative;z-index:1;margin:0}
+.steps li:last-child::before{background:var(--ink)}
+.step-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:clamp(17px,2.2vw,26px);min-width:0}
+.step-card h3{font-size:clamp(19px,1.8vw,23px);line-height:1.22;letter-spacing:-.02em;margin-bottom:.4rem}
+.step-card p{color:var(--muted);font-size:clamp(15px,.4vw + 14px,17px);line-height:1.5}
 .free{display:inline-block;margin-left:.35rem;font-size:.75rem;font-weight:700;color:var(--ok);background:#e5f1e9;border-radius:999px;padding:.15em .55em;vertical-align:.15em}
+@media(max-width:860px){.how-grid{grid-template-columns:1fr;gap:28px}.how-intro{position:static}.how-intro .h2{max-width:none}.how-intro .lead{max-width:48ch}.how-actions{margin-top:1.15rem}.how-note{max-width:48ch}.how .steps{grid-template-columns:1fr}.steps li{gap:12px;padding-bottom:12px}.step-card{padding:17px}}
+@media(min-width:861px) and (max-width:1050px){.top .bar{gap:1rem}.top nav{gap:.8rem;font-size:.86rem}}
 
 /* PLANS (D) */
 .pcards{display:grid;grid-template-columns:1fr 1.06fr 1fr;gap:clamp(12px,1.6vw,20px);align-items:stretch}
@@ -434,7 +448,7 @@ figure{overflow:hidden;border-radius:var(--r)}
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="#">TABI FIXER</a>
-    <nav aria-label="Main"><a href="#services">Services</a><a href="#about-me">Why Arthur</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#about-me">Why Arthur</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
     <a class="btn btn-red" href="#contact">Tell me about your trip</a>
     <a class="top-ask" href="#contact">Free inquiry</a>
   </div>
@@ -451,6 +465,29 @@ figure{overflow:hidden;border-radius:var(--r)}
         <a class="btn btn-red" href="#contact">Let’s plan your trip <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="#pricing">See plans</a>
       </div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap how-grid">
+      <div class="how-intro">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2" id="how-h">From first hello to your Japan trip.</h2>
+        <p class="lead">One local point of contact, a personalized itinerary, and support when you need it — here’s what happens at each step.</p>
+        <div class="how-actions">
+          <a class="btn btn-red" href="#contact" data-direct-copy="Ask for free">Start with a free inquiry</a>
+          <a class="btn btn-line" href="#pricing">Compare plans</a>
+        </div>
+        <p class="how-note">A free inquiry is not a booking or a commitment. The paid service is a one-time fee per trip.</p>
+      </div>
+      <ol class="steps">
+        <li><div class="step-card"><h3 data-direct-copy="Choose a plan">Tell me about your trip <span class="free">FREE</span></h3><p data-direct-copy="Compare Basic, Plus and VIP. If you need help deciding, send a free inquiry or request a free 15-minute call.">Share your dates, cities and what you need help with. You can request a free 15-minute call before deciding.</p></div></li>
+        <li><div class="step-card"><h3 data-direct-copy="Review your booking">Get a plan recommendation</h3><p data-direct-copy="Enter your support dates and email. Check your total price, what’s included and cancellation terms before paying.">I reply by email with the best-fit plan, fee, support dates and what’s included. You decide whether to proceed.</p></div></li>
+        <li><div class="step-card"><h3>Pay securely</h3><p data-direct-copy="Complete your payment through Stripe when you’re ready.">Once you agree, I send a secure Stripe payment link. Nothing is charged before you agree.</p></div></li>
+        <li><div class="step-card"><h3>Plan your trip together</h3><p data-direct-copy="Once payment is confirmed, choose a time for your included 60-minute consultation to discuss your preferences and itinerary.">We arrange your included 60-minute consultation to discuss your interests, pace, food preferences and travel plans.</p></div></li>
+        <li><div class="step-card"><h3>Receive your itinerary</h3><p>Within 24 hours of the consultation, receive a personalized PDF with day-by-day recommendations for your trip.</p></div></li>
+        <li><div class="step-card"><h3>Explore Japan with support</h3><p>Message me during your agreed support dates for help within your plan. Plus and VIP also include Japanese-language requests to restaurants and other businesses. Each business decides the outcome.</p></div></li>
+      </ol>
     </div>
   </section>
 
@@ -555,17 +592,6 @@ figure{overflow:hidden;border-radius:var(--r)}
     </div>
   </section>
 
-  <section class="how" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 class="h2" id="how-h">How it works</h2>
-      <ol class="steps">
-        <li><b data-direct-copy="Choose your plan">Tell me about your trip <span class="free">FREE</span></b><p data-direct-copy="Pick Basic, Plus or VIP for your Japan trip. Need advice before deciding? Ask for free.">Dates, cities, what you need. A free 15-minute call is optional.</p></li>
-        <li><b data-direct-copy="Review your booking">We agree first</b><p data-direct-copy="Enter your support dates and email. Review what’s included, total price and cancellation terms.">I suggest a plan and confirm the price and what’s included by email.</p></li>
-        <li><b data-direct-copy="Pay securely">You pay</b><p data-direct-copy="Continue to Stripe and complete your payment when you’re ready.">Secure payment via Stripe — only after you’ve agreed.</p></li>
-        <li><b data-direct-copy="Schedule your consultation">Plan &amp; travel</b><p data-direct-copy="Once payment is confirmed, choose a time for your included 60-minute consultation. I’ll help you prepare and travel.">Our call, your itinerary, and help while you’re in Japan.</p></li>
-      </ol>
-    </div>
-  </section>
 <!--@lower-->
   <section class="plans-sec" id="pricing" aria-labelledby="plans-h">
     <div class="wrap">
